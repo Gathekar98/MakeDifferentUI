@@ -1,69 +1,9 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+"use client";
+import { useMemo,useState } from "react";
+import Link from "next/link";
+import "./home.css";import "./home-frames.css";import "./mixer.css";import "./prompt-modal.css";
+const demos=[["Real Estate","Aurelia Estates","Glassmorphism","/demos/glass-estate","Manrope + Cormorant"],["Fintech/Crypto","Nova Finance","Cyberpunk","/demos/cyber-finance","Space Grotesk + JetBrains Mono"],["Productivity","Mori Daily","Bento Grid","/demos/bento-focus","Plus Jakarta Sans"],["Creative","FORMA Atelier","Editorial","/demos/editorial-atelier","Instrument Serif + Manrope"],["Entertainment","Pulse Festival","Color Pop","/demos/music-pulse","Bowlby One + Manrope"],["Fashion","OFF/GRID","Neo-Brutalism","/demos/brutal-fashion","Syne + Fraunces"],["Travel","Wander","Aurora UI","/demos/aurora-travel","Bodoni Moda + Jakarta Sans"],["Food & Restaurant","The Daily Table","Skeuomorphism","/demos/skeuo-kitchen","Lora + Courier Prime"],["Pet Services","Goodboy","Playful Care","/demos/pet-pals","Rubik + DM Mono"],["AI/Chatbot","Luma Workspace","Dark Intelligence","/demos/ai-workspace","Space Grotesk + Space Mono"],["Healthcare","Morrow Care","Human-Centered Calm","/demos/health-care","DM Serif Text + Sora"],["Education","Pico Learn","Claymorphism","/demos/clay-learn","Nunito + DM Mono"],["SaaS","Orbit Analytics","Swiss Data System","/demos/domain-pages/saas","Space Grotesk + Space Mono"],["E-commerce","Forma Objects","Editorial Commerce","/demos/domain-pages/ecommerce","Bodoni Moda + Manrope"],["Gaming","Night Run","Neon HUD","/demos/domain-pages/gaming","Oxanium + Space Mono"],["Fitness","Kinetic Club","Motion Metrics","/demos/domain-pages/fitness","Outfit + IBM Plex Mono"],["Beauty/Spa","Mizu Rituals","Quiet Luxury","/demos/domain-pages/beauty-spa","DM Serif + Sora"],["Developer Tools","Relay API","Terminal Documentation","/demos/domain-pages/developer-tools","JetBrains Mono + Space Grotesk"],["Legal","Northline Counsel","Institutional Editorial","/demos/domain-pages/legal","Libre Baskerville + Manrope"],["Events","Common Ground","Ticketing Brutalism","/demos/domain-pages/events","Space Grotesk + IBM Plex Mono"]];
+const domains=["All demos","SaaS","Education","Pet Services","AI/Chatbot","E-commerce","Fintech/Crypto","Healthcare","Creative","Real Estate","Gaming","Food & Restaurant","Fitness","Travel","Beauty/Spa","Developer Tools","Entertainment","Legal","Events"];
+type Demo=typeof demos[number];
+function PromptModal({demo,onClose}:{demo:Demo;onClose:()=>void}){const prompt=`Design a ${demo[0]} website called ${demo[1]} using ${demo[2]} with ${demo[4]}. Create a polished, original interface with a clear domain-specific purpose, strong content hierarchy, intentional spacing, readable font sizes, meaningful imagery, responsive desktop-first layout, accessible contrast, realistic buttons and interaction states. Use the ${demo[2]} visual language consistently across the navigation, hero, sections, cards, forms, and footer. Make the page feel like a complete product rather than a generic template.`;return <div className="prompt-modal-backdrop" onClick={onClose}><section className="prompt-modal" onClick={e=>e.stopPropagation()}><button className="prompt-close" onClick={onClose}>×</button><p>DESIGN RECIPE / {demo[0]}</p><h2>Use this direction<br/><em>with intention.</em></h2><div className="prompt-recipe"><b>{demo[2]}</b><b>{demo[4]}</b><b>{demo[0]}</b></div><textarea readOnly value={prompt}/><div className="prompt-modal-actions"><button onClick={()=>navigator.clipboard?.writeText(prompt)}>Copy prompt</button><Link href={`/vocabulary/output?domain=${encodeURIComponent(demo[0])}&recipe=${encodeURIComponent(`${demo[2]} | ${demo[4]}`)}`}>Open prompt builder ↗</Link></div></section></div>}
+export default function Home(){const [active,setActive]=useState("All demos");const [promptDemo,setPromptDemo]=useState<Demo|null>(null);const visible=useMemo(()=>active==="All demos"?demos:demos.filter(d=>d[0]===active),[active]);return <main className="home-shell"><nav className="md-nav shell"><Link className="md-brand" href="#top"><span>✳</span> MakeDifferent</Link><div className="md-nav-links"><a href="#demos">Explore demos</a><Link href="/vocabulary">Prompt vocabulary</Link><a href="#method">How it works</a></div><Link className="md-nav-cta" href="/vocabulary">Build a prompt <b>↗</b></Link></nav><section className="md-hero shell" id="top"><div className="hero-copy"><p className="md-eyebrow"><i/> A visual intelligence library for better briefs</p><h1>Design ideas<br/><em>with a point of view.</em></h1><p className="hero-lede">Stop describing every website as “clean and modern.” Explore distinct visual systems, understand how they look in context, then turn your choices into a prompt with enough detail to build from.</p><div className="md-hero-actions"><a href="#demos" className="md-button">Explore the library <span>↓</span></a><Link href="/vocabulary" className="md-text-link">Create your own direction <span>↗</span></Link></div><div className="hero-proof"><span><b>20</b> live directions</span><span><b>70+</b> design ingredients</span><span><b>∞</b> combinations</span></div></div><div className="hero-collage"><div className="collage-note">STYLE<br/><b>is a decision.</b></div><div className="collage-card card-lime"><small>01 / MATERIAL</small><strong>Glass<br/><em>with warmth.</em></strong><span>frosted · layered · quiet</span></div><div className="collage-card card-orange"><small>02 / LAYOUT</small><strong>Break<br/><em>the grid.</em></strong><span>asymmetry · rhythm · focus</span></div><div className="collage-orbit">✳</div></div></section><section className="method-strip" id="method"><div><span>01</span><b>Browse</b><p>See a design language in a real domain.</p></div><div><span>02</span><b>Combine</b><p>Choose the ingredients that make it specific.</p></div><div><span>03</span><b>Prompt</b><p>Get a detailed brief ready for your AI tool.</p></div></section><section className="md-demos shell" id="demos"><div className="md-section-head"><div><p className="md-eyebrow">A library of visual decisions</p><h2>Find a direction<br/><em>worth remembering.</em></h2></div><div className="section-intro"><span>20 / 20</span><p>Every demo is a different combination of domain, style, type, color, layout, and interaction. Open one to study the system behind the surface.</p></div></div><div className="md-tabs">{domains.map(d=><button className={active===d?"active":""} key={d} onClick={()=>setActive(d)}>{d}</button>)}</div><div className="md-demo-grid">{visible.map(d=><article className="md-demo-card" key={d[1]}><div className="md-thumb"><iframe src={d[3]} title={`${d[1]} live preview`} loading="lazy" scrolling="no"/><span className="md-card-style">{d[2]}</span><div className="md-card-actions"><Link href={d[3]} target="_blank" rel="noreferrer">View demo ↗</Link><button onClick={()=>setPromptDemo(d)}>Use this prompt ✦</button></div></div><div className="md-card-meta"><div><small>{d[0]}</small><h3>{d[1]}</h3><p>{d[4]}</p></div></div></article>)}</div></section><section className="prompt-cta shell"><div><p className="md-eyebrow">The useful part starts here</p><h2>Turn taste into<br/><em>a brief.</em></h2></div><div><p>Pick a domain and combine visual styles, layout patterns, typography, color, material, motion, and UX vocabulary.</p><Link className="prompt-cta-button" href="/vocabulary">Open the prompt builder <span>↗</span></Link></div></section><footer className="md-footer shell"><span className="md-brand"><span>✳</span> MakeDifferent</span><span>Build beyond the default.</span><span>© 2026</span></footer>{promptDemo&&<PromptModal demo={promptDemo} onClose={()=>setPromptDemo(null)}/>}</main>}

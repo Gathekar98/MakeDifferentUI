@@ -1,0 +1,7 @@
+.learn-continue{grid-template-columns:1.08fr .92fr!important;background:#27334d!important;border-radius:34px!important;padding:10px!important;gap:10px!important}
+.learn-continue .course-art{border-radius:27px!important;min-height:420px!important;overflow:hidden!important}
+.learn-continue .course-art:before{content:'COURSE 01 / 08  ·  CREATIVE PRACTICE';top:22px!important;left:22px!important;background:#fff8eddd!important;box-shadow:3px 4px 0 #566986!important}
+.learn-continue .course-art:after{content:'A friendly place to learn, make, and grow.';left:26px!important;bottom:30px!important;font-size:29px!important;max-width:250px!important;text-shadow:0 2px 14px #263653!important}
+.continue-copy{position:relative;background:#fffaf2;border-radius:27px;padding:42px!important;overflow:hidden;isolation:isolate}
+.continue-copy:after{content:'8 lessons  ·  42 min total  ·  Beginner friendly';display:block;margin-top:24px;padding-top:16px;border-top:1px solid #d9dfe8;color:#66728a;font:12px 'DM Mono',monospace}
+@media(max-width:750px){.learn-continue{grid-template-columns:1fr!important}.learn-continue .course-art{min-height:330px!important}.continue-copy{padding:30px!important}}

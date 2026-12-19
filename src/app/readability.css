@@ -1,0 +1,4 @@
+/* Global readability guardrail: decorative labels may be compact, never illegible. */
+small,[class*="label"],[class*="kicker"],[class*="footer"],[class*="meta"],[class*="nav"] a,[class*="nav"] button{font-size:12px!important;line-height:1.35!important}
+button,a{line-height:1.35}
+@media(max-width:750px){small,[class*="label"],[class*="kicker"],[class*="footer"],[class*="meta"],[class*="nav"] a,[class*="nav"] button{font-size:12px!important}}

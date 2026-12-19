@@ -1,0 +1,15 @@
+/* Per-demo typography overrides. */
+.estate-demo{font-family:'Manrope',sans-serif!important}.estate-demo .estate-nav{font-size:12px!important}
+.focus-demo{font-family:'Plus Jakarta Sans',sans-serif!important}.focus-demo .focus-nav{font-size:12px!important}.focus-demo .focus-avatar{border-radius:12px!important}
+.atelier-demo{font-family:'Manrope',sans-serif!important}.atelier-demo .atelier-nav{font-family:'Playfair Display',serif!important;font-size:15px!important}.atelier-demo .atelier-kicker{font-size:12px!important}
+.brutal-fashion{font-family:'Syne',sans-serif!important}.brutal-fashion .bf-nav{font-size:14px!important}.brutal-fashion .bf-cart{border-radius:0!important;font-size:12px!important}
+.aurora-demo{font-family:'Plus Jakarta Sans',sans-serif!important}.aurora-demo .aurora-nav{font-family:'Bodoni Moda',serif!important;font-size:15px!important}.aurora-demo .aurora-profile{border-radius:8px!important}
+.ai-demo{font-family:'Space Grotesk',sans-serif!important}.ai-demo .ai-header{font-size:13px!important}.ai-demo .thread,.ai-demo .workspace{font-size:13px!important}
+.domain-saas{font-family:'Space Grotesk',sans-serif!important}.domain-saas nav{font-size:14px!important}.domain-saas nav button{border-radius:8px;padding:10px 14px}
+.domain-ecommerce{font-family:'Manrope',sans-serif!important}.domain-ecommerce nav{font-family:'Bodoni Moda',serif!important;font-size:16px!important;text-transform:none!important}.domain-ecommerce nav button{font-family:'Manrope',sans-serif!important}
+.domain-gaming{font-family:'Oxanium',sans-serif!important}.domain-gaming nav{font-family:'Space Mono',monospace!important;font-size:12px!important}.domain-gaming nav button{border:1px solid #a7ff43;padding:9px 13px;color:#a7ff43}
+.domain-fitness{font-family:'Outfit',sans-serif!important}.domain-fitness nav{font-family:'Outfit',sans-serif!important;font-size:14px!important;text-transform:none!important}.domain-fitness nav button{border-radius:50%;padding:12px}
+.domain-beauty-spa{font-family:'Sora',sans-serif!important}.domain-beauty-spa nav{font-family:'DM Serif Text',serif!important;font-size:16px!important;text-transform:none!important}.domain-beauty-spa nav button{border-radius:50px;padding:9px 18px}
+.domain-developer-tools{font-family:'JetBrains Mono',monospace!important}.domain-developer-tools nav{font-size:13px!important}.domain-developer-tools nav button{border:1px solid #64e6d3;padding:9px 12px;color:#64e6d3}
+.domain-legal{font-family:'Libre Baskerville',serif!important}.domain-legal nav{font-family:'Libre Baskerville',serif!important;font-size:14px!important;text-transform:none!important}.domain-legal nav button{font-family:'Manrope',sans-serif!important}
+.domain-events{font-family:'Space Grotesk',sans-serif!important}.domain-events nav{font-size:14px!important}.domain-events nav button{border:3px solid #20252c;padding:8px 13px;font-weight:700}
