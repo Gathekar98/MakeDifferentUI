@@ -34,3 +34,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Thumbnail
+
+![MakeDifferent thumbnail](src/app/opengraph-image.png)
+
+`src/app/opengraph-image.png` (1200x630) is the image shown when a link to the site is shared. `design/website-presentation.png` (2400x1350) is the same design sized for a 16:9 slide.
+
+Both are screenshots of `design/thumbnail.html`, which uses the homepage captures in `design/screens/`. If the homepage changes, replace those captures and take the screenshots again.
+
+Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) when building for production so the image URL points at the live domain.
